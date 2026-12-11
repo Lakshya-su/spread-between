@@ -1,6 +1,7 @@
 (function(){
   const $=id=>document.getElementById(id);
   const {positions,rows}=ClassroomReplayData;
+  const replayMeter=classroomReplayMeter;
   const panel=$('air-classroom'),host=$('classroomChart'),slider=$('classroomTime'),play=$('classroomPlay');
   const sensorButtons=[...panel.querySelectorAll('[data-classroom-sensor]')];
   const colors=['#82b9ff','#7dd9bd'],names=positions.map(position=>'测点 '+position);
@@ -82,12 +83,14 @@
     clearInterval(timer);
     timer=undefined;
     play.textContent='播放整段';
+    replayMeter.classList.remove('is-playing');
   }
   play.addEventListener('click',()=>{
     if(timer){pause();return}
     slider.value=0;
     update();
     play.textContent='暂停';
+    replayMeter.classList.add('is-playing');
     timer=setInterval(()=>{
       slider.value=Number(slider.value)+1;
       update();

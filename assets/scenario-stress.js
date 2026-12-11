@@ -5,14 +5,32 @@
   const fitRows=CASES.filter(row=>row.date>='2020-04-07'&&row.date<='2020-04-27');
   const dates=Array.from({length:60},(_,i)=>new Date(Date.UTC(2020,3,28+i)).toISOString().slice(0,10));
   const fmt=value=>Math.round(value).toLocaleString('zh-CN');
-  let entries=[],result,selected,chart;
+  const runButton=$('stressRun'),exampleButton=$('stressExample');
+  const status=$('stressStatus'),output=$('stressOutput');
+  const yieldToPage=()=>new Promise(resolve=>setTimeout(resolve,0));
+  let entries=[],result,selected,chart,activeRun;
+
+  function updateButtons(){
+    runButton.disabled=Boolean(activeRun)||entries.length<2||selectors[0].value===selectors[1].value||!form.checkValidity();
+    exampleButton.disabled=Boolean(activeRun);
+  }
+
+  function finishRun(){
+    if(!activeRun)return;
+    const {button}=activeRun;
+    button.removeAttribute('aria-busy');
+    button.querySelector('.stress-spinner').hidden=true;
+    activeRun=undefined;
+    updateButtons();
+  }
 
   function clear(){
+    finishRun();
     result=undefined;selected=undefined;
     $('stressRows').replaceChildren();
     $('stressOutput').hidden=true;
     const duplicate=selectors[0].value===selectors[1].value;
-    $('stressRun').disabled=entries.length<2||duplicate||!form.checkValidity();
+    updateButtons();
     $('stressStatus').textContent=entries.length<2?'请先在「策略实验」保存至少两套方案。':
       duplicate?'请选择两套不同的方案。':
       !form.checkValidity()?'请输入 0% 至 100% 之间的目标。':'';
@@ -46,7 +64,10 @@
     $('stressDetailTitle').textContent=plan.name+' · 报告比例 '+Math.round(scenario.report*100)+'%';
     $('stressDetailTitle').style.setProperty('--plan-tone',plan.color);
     $('stressFitLink').href='#fit-report-'+Math.round(scenario.report*100);
-    $('stressDetailGap').textContent='目标 '+result.target+'%，模拟降幅 '+percent(outcome.reduction)+'。';
+    $('stressDetail').dataset.outcome=outcome.passed?'pass':'miss';
+    $('stressDetailStatus').textContent=outcome.passed?'达标':'未达标';
+    $('stressDetailReduction').textContent=percent(outcome.reduction);
+    $('stressDetailGap').textContent='目标 '+result.target+'%';
     $('stressFitMae').textContent=fmt(scenario.fitMae)+' 例/日';
     $('stressBaseline').textContent=fmt(scenario.baseline.infections)+' 人';
     $('stressInfections').textContent=fmt(outcome.infections)+' 人';
@@ -114,7 +135,7 @@
   form.addEventListener('input',clear);
   form.addEventListener('submit',event=>{
     event.preventDefault();
-    if($('stressRun').disabled||!form.checkValidity())return;
+    if(runButton.disabled||!form.checkValidity())return;
     const target=$('stressTarget').valueAsNumber;
     const plans=selectors.map(select=>{
       const {name,color,plan}=entries[Number(select.value)];
@@ -129,9 +150,26 @@
     ],true);
   });
 
-  function run(target,plans,example=false){
+  async function run(target,plans,example=false){
+    if(activeRun)return;
+    const button=example?exampleButton:runButton;
+    const operation={button};
+    activeRun=operation;
+    updateButtons();
+    button.setAttribute('aria-busy','true');
+    output.hidden=true;
+    button.querySelector('.stress-spinner').hidden=false;
+    status.textContent='正在计算六种报告比例…';
     try{
-      const scenarios=EpiModel.compareAssumptions(fitRows.map(row=>row.cases),reports,plans.map(plan=>plan.policy));
+      const observed=fitRows.map(row=>row.cases);
+      const policies=plans.map(plan=>plan.policy);
+      const scenarios=[];
+      for(const report of reports){
+        // Let the browser paint between fits, including when opened from a local file.
+        await yieldToPage();
+        if(activeRun!==operation)return;
+        scenarios.push(...EpiModel.compareAssumptions(observed,[report],policies));
+      }
       for(const scenario of scenarios)for(const outcome of scenario.plans){
         outcome.reduction=100*(1-outcome.infections/scenario.baseline.infections);
         outcome.passed=outcome.reduction>=target;
@@ -139,8 +177,10 @@
       result={target,plans,scenarios,example};
       render();
     }catch(error){
-      $('stressOutput').hidden=true;
-      $('stressStatus').textContent='测试未完成：'+error.message;
+      output.hidden=true;
+      status.textContent='测试未完成：'+error.message;
+    }finally{
+      if(activeRun===operation)finishRun();
     }
   }
 

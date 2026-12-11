@@ -82,22 +82,68 @@
     }
   }
   function drawOffice(canvas){
-    const drawing=scene(canvas,7,4,2.45);
+    const roomWidth=7,roomDepth=4,wallHeight=2.45;
+    const drawing=scene(canvas,roomWidth,roomDepth,wallHeight);
     if(!drawing)return;
-    const {box,shape,project}=drawing;
-    const floor=['#202f3e','#14202b','#182733'];
-    const desk=['#6c7b8b','#465667','#536779'];
-    const shelf=['#485a6c','#2d3b49','#36495a'];
-    box(0,0,-.15,7,4,.15,floor);
-    shape([[0,0,0],[0,4,0],[0,4,2.45],[0,0,2.45]],'#243449','#526780');
-    shape([[0,0,0],[7,0,0],[7,0,2.45],[0,0,2.45]],'#2c3c50','#4d627b');
-    shape([[.015,.5,1.18],[.015,3.5,1.18],[.015,3.5,2.13],[.015,.5,2.13]],'#345e7e','#8baec8');
-    box(4.65,.08,0,1.9,.44,1.34,shelf);
-    box(2.3,1.45,0,.13,1.06,.72,shelf);
-    box(4.35,1.45,0,.13,1.06,.72,shelf);
+    const {ctx,box,shape,project}=drawing;
+    function light(from,to,start,end){
+      const gradient=ctx.createLinearGradient(...project(from),...project(to));
+      gradient.addColorStop(0,start);
+      gradient.addColorStop(1,end);
+      return gradient;
+    }
+
+    const floor=light([0,0,0],[roomWidth,roomDepth,0],'#354959','#1b2e3a');
+    box(0,0,-.15,roomWidth,roomDepth,.15,[floor,'#101a22','#172733']);
+    for(let y=.5;y<roomDepth;y+=.5){
+      shape([[.01,y,0],[roomWidth,y,0],[roomWidth,y+.014,0],[.01,y+.014,0]],'#0d1b2640');
+      for(let x=y%1===0?1.6:.6;x<roomWidth;x+=2){
+        shape([[x,y-.5,0],[x+.014,y-.5,0],[x+.014,y,0],[x,y,0]],'#0d1b2633');
+      }
+    }
+    shape([[0,0,0],[0,roomDepth,0],[0,roomDepth,wallHeight],[0,0,wallHeight]],
+      light([0,1.6,2.3],[0,3.6,0],'#3e586c','#253746'),'#708798');
+    shape([[0,0,0],[roomWidth,0,0],[roomWidth,0,wallHeight],[0,0,wallHeight]],
+      light([0,0,wallHeight],[roomWidth,0,0],'#3b5063','#202e3e'),'#576d80');
+    box(.01,0,0,roomWidth-.01,.045,.095,['#4e6271','#293c4a','#273a48']);
+    box(0,.045,0,.045,roomDepth-.045,.095,['#566c7b','#2c4150','#243746']);
+
+    // The light spill and the furniture's contact shadows share the floor plane.
+    shape([[.045,.53,0],[3.3,1.27,0],[3.3,3.75,0],[.045,3.5,0]],
+      light([0,2,0],[3.3,2.7,0],'#9ccbdf32','#9ccbdf00'));
+    shape([[1.15,1.47,0],[4.48,1.47,0],[4.83,2.68,0],[1.49,2.68,0]],
+      light([1.15,1.47,0],[4.83,2.68,0],'#0b141c39','#0b141c96'));
+    shape([[4.65,.09,0],[6.55,.09,0],[6.8,.75,0],[4.87,.75,0]],'#0d192374');
+    shape([[4.9,3.59,0],[6.65,3.59,0],[6.83,4,0],[5.06,4,0]],'#0d19236b');
+
+    function pane(y1,y2,z1,z2,fill,stroke){
+      shape([[.022,y1,z1],[.022,y2,z1],[.022,y2,z2],[.022,y1,z2]],fill,stroke);
+    }
+    pane(.5,3.5,1.18,2.13,'#c0cfce','#d8e3de');
+    for(const [y1,y2] of [[.55,1.975],[2.025,3.45]]){
+      pane(y1,y2,1.23,2.08,light([0,y1,2.08],[0,y2,1.23],'#a7d3e4','#446e8e'));
+      shape([[.026,y1+.08,2.04],[.026,y1+.34,2.04],[.026,y2-.14,1.28],[.026,y2-.37,1.28]],'#d4edf244');
+    }
+    box(.02,.47,1.15,.14,3.06,.052,['#bac9ca','#627c8c','#6e8a97']);
+
+    const cabinetTop=light([4.65,.08,1.34],[6.55,.52,1.34],'#627b87','#485c69');
+    const cabinetFront=light([4.65,.52,1.34],[6.55,.52,0],'#405765','#273b49');
+    box(4.65,.08,0,1.9,.44,1.34,[cabinetTop,'#253742',cabinetFront]);
+    for(const [left,right] of [[4.72,5.57],[5.63,6.48]]){
+      shape([[left,.521,.11],[right,.521,.11],[right,.521,1.2],[left,.521,1.2]],null,'#20333e');
+      shape([[right-.26,.523,1.02],[right-.08,.523,1.02],[right-.08,.523,1.06],[right-.26,.523,1.06]],'#91a5aa');
+    }
+
+    const frame=['#4b6068','#2b3a44','#3a5059'];
+    const deskTop=light([1.15,1.45,.82],[4.48,2.51,.82],'#ae9b80','#827764');
+    const desk=[deskTop,'#514c44','#6a6052'];
+    box(2.3,1.45,0,.13,1.06,.72,frame);
+    box(4.35,1.45,0,.13,1.06,.72,frame);
     box(2.3,1.45,.72,2.18,1.06,.1,desk);
     box(1.15,1.45,.72,1.15,1.06,.1,desk);
-    box(4.9,3.58,0,1.75,.37,.56,shelf);
+    shape([[1.15,2.489,.821],[4.48,2.489,.821],[4.48,2.51,.821],[1.15,2.51,.821]],'#c8b99a7a');
+    shape([[2.29,1.45,.821],[2.31,1.45,.821],[2.31,2.49,.821],[2.29,2.49,.821]],'#5b504273');
+    box(4.9,3.58,0,1.75,.37,.56,['#6e7e80','#33454d','#4d626a']);
     return project;
   }
 

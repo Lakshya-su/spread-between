@@ -5,6 +5,7 @@
   const filterFlow=byId('airFilterFlow'),customNote=byId('airCustomNote');
   const area=byId('airArea'),height=byId('airHeight'),time=byId('airTime');
   const play=byId('airPlay'),chartHost=byId('airChart');
+  const replayDots=byId('airReplayDots');
   const scenes=[...section.querySelectorAll('[data-air-scenario]')].map(node=>({
     id:node.dataset.airScenario,
     canvas:node.querySelector('canvas'),
@@ -103,12 +104,14 @@
     clearInterval(timer);
     timer=undefined;
     play.textContent='播放';
+    replayDots.classList.remove('is-playing');
   }
 
   play.addEventListener('click',()=>{
     if(timer){pause();return}
     if(Number(time.value)===duration){time.value=0;updateMoment()}
     play.textContent='暂停';
+    replayDots.classList.add('is-playing');
     timer=setInterval(()=>{
       time.value=Number(time.value)+1;
       updateMoment();

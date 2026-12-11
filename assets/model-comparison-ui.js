@@ -7,8 +7,8 @@ function dateAt(start,offset){const d=new Date(start+'T00:00:00Z');d.setUTCDate(
 function currentRow(){const period=MODEL_COMPARISON.find(x=>x.id===select.value);return period&&period.rows.find(x=>x.start===byId('liveWeek').value)}
 function populateLive(rows){
   const week=byId('liveWeek'),old=week.value;
-  byId('methodWeek').replaceChildren(...rows.map(r=>new Option(r.start+' 至 '+r.end,r.start)));
   week.replaceChildren(...rows.map(r=>new Option(r.start+' 至 '+r.end,r.start)));
+  byId('methodWeek').replaceChildren(...rows.map(r=>new Option(r.start+' 至 '+r.end,r.start)));
   if(rows.some(row=>row.start===old))week.value=old;
   showLiveInput();
 }
@@ -25,7 +25,6 @@ function showMethod(row){
   const input=NEURAL_INPUTS[row.start],peak=Math.max(1,...(input??[]));
   const sourceRange=dateAt(row.start,-days)+' 至 '+dateAt(row.start,-1);
   const targetRange=row.start+' 至 '+row.end;
-  byId('methodWeek').value=row.start;
   byId('methodDays').textContent=days+' 天';
   byId('methodInputRange').textContent=sourceRange;
   byId('methodTargetRange').textContent=targetRange;
@@ -48,11 +47,59 @@ function showMethod(row){
   }));
   methodButtons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.modelMethod===selectedMethod)));
 }
+function showWeekComparison(row){
+  if(!row)return;
+  const results=keys.map(key=>({key,estimate:row[key],error:Math.abs(row[key]-row.observed)}))
+    .sort((a,b)=>a.error-b.error);
+  const smallest=results[0].error,largest=results.at(-1).error;
+  const tied=results[1].error===smallest;
+  byId('weekObserved').textContent=fmt(row.observed);
+  byId('weekRankings').replaceChildren(...results.map(({key,estimate,error})=>{
+    const card=document.createElement('li');
+    card.className='week-method-card';
+    card.dataset.method=key;
+    const heading=document.createElement('header');
+    heading.className='week-method-heading';
+    const name=document.createElement('h3');
+    name.textContent=names[key];
+    heading.append(name);
+    if(error===smallest){
+      card.classList.add('is-best');
+      const mark=document.createElement('span');
+      mark.className='week-method-best';
+      mark.textContent=tied?'并列最接近':'本周最接近';
+      heading.append(mark);
+    }
+    const metrics=document.createElement('dl');
+    metrics.className='week-method-metrics';
+    for(const [label,value,kind] of [['日均估计',estimate,'estimate'],['绝对误差',error,'error']]){
+      const metric=document.createElement('div');
+      metric.className='week-method-'+kind;
+      const term=document.createElement('dt');
+      term.textContent=label;
+      const amount=document.createElement('dd');
+      amount.textContent=fmt(value);
+      metric.append(term,amount);
+      metrics.append(metric);
+    }
+    const track=document.createElement('span');
+    track.className='week-error-track';
+    track.setAttribute('aria-hidden','true');
+    const fill=document.createElement('span');
+    fill.style.width=(largest ? 100*error/largest : 0)+'%';
+    track.append(fill);
+    card.append(heading,metrics,track);
+    return card;
+  }));
+}
 function showLiveInput(){
   const row=currentRow(),input=row&&NEURAL_INPUTS[row.start];
+  byId('methodWeek').value=row?.start ?? '';
+  showWeekComparison(row);
   showMethod(row);
   byId('liveResult').hidden=true;
   byId('runInference').disabled=!input;
+  byId('liveStatus').dataset.idle=String(Boolean(input));
   if(!input){
     byId('liveStatus').textContent='该周缺少完整输入，无法计算。';
     return;
@@ -70,7 +117,7 @@ function showLiveInput(){
   },true);
   inputChart.resize();
 }
-function runLive(){const row=currentRow(),input=row&&NEURAL_INPUTS[row.start];try{const value=NeuralInference.predict(NEURAL_MODEL,input),diff=Math.abs(value-row.observed);byId('livePrediction').textContent=fmt(value);byId('liveObserved').textContent=fmt(row.observed);byId('liveError').textContent=fmt(diff);byId('liveBaseline').textContent=fmt(row.baseline);byId('liveResult').hidden=false;byId('liveStatus').textContent='计算完成：目标周 '+row.start+' 至 '+row.end+'。'}catch(e){byId('liveResult').hidden=true;byId('liveStatus').textContent='计算未完成：'+e.message}}
+function runLive(){delete byId('liveStatus').dataset.idle;const row=currentRow(),input=row&&NEURAL_INPUTS[row.start];try{const value=NeuralInference.predict(NEURAL_MODEL,input),diff=Math.abs(value-row.observed);byId('livePrediction').textContent=fmt(value);byId('liveObserved').textContent=fmt(row.observed);byId('liveError').textContent=fmt(diff);byId('liveBaseline').textContent=fmt(row.baseline);byId('liveResult').hidden=false;byId('liveStatus').textContent='计算完成：目标周 '+row.start+' 至 '+row.end+'。'}catch(e){byId('liveResult').hidden=true;byId('liveStatus').textContent='计算未完成：'+e.message}}
 byId('liveWeek').addEventListener('change',showLiveInput);byId('runInference').addEventListener('click',runLive);
 byId('methodWeek').addEventListener('change',event=>{
   byId('liveWeek').value=event.target.value;
@@ -80,6 +127,11 @@ methodButtons.forEach(button=>button.addEventListener('click',()=>{
   selectedMethod=button.dataset.modelMethod;
   showMethod(currentRow());
 }));
-function route(){if(location.hash==='#modelcompare'||location.hash==='#modelcompare-weekly'||location.hash==='#fusion')requestAnimationFrame(render)}
+function route(){
+  const page=location.hash;
+  if(!['#modelcompare','#modelcompare-weekly','#fusion'].includes(page))return;
+  if(page==='#modelcompare')byId('tab-mc-live').click();
+  requestAnimationFrame(render);
+}
 select.addEventListener('change',render);window.addEventListener('hashchange',route);window.addEventListener('resize',()=>{if(!byId('modelcompare').hidden){if(chart)chart.resize();if(inputChart)inputChart.resize()}});route();
 })();

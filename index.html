@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>传播之间 | 传染病策略实验室</title>
-<link rel="stylesheet" href="assets/styles.css?v=99">
+<link rel="stylesheet" href="assets/styles.css?v=143">
 <script defer src="assets/echarts.min.js"></script>
 <script defer src="assets/chart-theme.js?v=3"></script>
 <script defer src="data/cases.js"></script>
@@ -17,13 +17,13 @@
 <script defer src="assets/neural-inference.js"></script>
 <script defer src="assets/compare-models.js"></script>
 <script defer src="assets/ui.js?v=1"></script>
-<script defer src="assets/scenario-stress.js?v=5"></script>
-<script defer src="assets/app.js?v=32"></script>
+<script defer src="assets/scenario-stress.js?v=8"></script>
+<script defer src="assets/app.js?v=41"></script>
 <script defer src="assets/air-model.js"></script>
-<script defer src="assets/air-room.js?v=2"></script>
-<script defer src="assets/air-protection.js?v=8"></script>
+<script defer src="assets/air-room.js?v=3"></script>
+<script defer src="assets/air-protection.js?v=9"></script>
 <script defer src="data/classroom-replay.js"></script>
-<script defer src="assets/classroom-replay.js?v=6"></script>
+<script defer src="assets/classroom-replay.js?v=7"></script>
 <script defer src="data/office-placement.js"></script>
 <script defer src="assets/office-placement.js?v=4"></script>
 <script defer src="data/classroom-cross-ventilation.js"></script>
@@ -31,10 +31,10 @@
 <script defer src="data/subway-commute.js"></script>
 <script defer src="assets/subway-commute.js"></script>
 <script defer src="assets/air-scene-selection.js?v=7"></script>
-<script defer src="assets/model-comparison-ui.js?v=24"></script>
+<script defer src="assets/model-comparison-ui.js?v=28"></script>
 <script defer src="assets/fusion-research.js"></script>
 <script defer src="assets/parameter-explorer.js?v=4"></script>
-<script defer src="assets/research-findings.js?v=1"></script>
+<script defer src="assets/research-findings.js?v=3"></script>
 <script defer src="assets/hero-ribbon.js?v=13"></script>
 
 </head>
@@ -90,28 +90,31 @@
 
 <section id="lab" class="view app" hidden>
   <header class="page-head">
-    <div><h1>策略实验</h1><p>使用带接种机制的 SEIR+V 模型，以 2020 年 4 月 7 日至 27 日的每日新增报告病例数拟合。<br>从 4 月 28 日的同一模型状态出发，调整措施，比较随后 60 天的模型情景。</p></div>
-    <p class="page-context">英格兰 2020 年春季</p>
+    <div><h1>策略实验</h1><p>使用带接种机制的 SEIR+V 模型，以 2020 年 4 月 7 日至 27 日的每日新增报告病例数拟合。</p></div>
+    <div class="ambient-heading-controls">
+      <span class="strategy-cradle" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <p class="page-context">英格兰 2020 年春季</p>
+    </div>
   </header>
   <div class="lab">
     <aside class="controls" aria-label="情景设置">
       <div class="controls-head"><h2>措施</h2><button id="reset" class="text-btn" title="恢复默认">恢复默认</button></div>
-      <label><span class="control-label">降低接触 <span class="param-help" tabindex="0" role="img" aria-label="降低接触说明：相对于基线减少人与人之间的有效接触。例如 30% 表示传播强度乘以 70%；数值越大，模拟中的传播越慢。">?<span class="param-tip" role="tooltip">相对于基线减少人与人之间的有效接触。例如 30% 表示传播强度乘以 70%；数值越大，模拟中的传播越慢。</span></span></span> <strong id="contactVal">30%</strong><input type="range" id="contact" min="0" max="80" value="30"></label>
-      <label><span class="control-label">每日接种 <span class="param-help" tabindex="0" role="img" aria-label="每日接种说明：假设每天有指定人数从易感状态转为受保护状态，并立即生效；只作用于尚未受保护的易感人群。">?<span class="param-tip" role="tooltip">假设每天有指定人数从易感状态转为受保护状态，并立即生效；只作用于尚未受保护的易感人群。</span></span></span> <strong id="vaccVal">0 人</strong><input type="range" id="vacc" min="0" max="100000" step="5000" value="0"></label>
-      <label><span class="control-label">隔离影响 <span class="param-help" tabindex="0" role="img" aria-label="隔离影响说明：用降低有效接触来简化表示隔离的影响，并与降低接触的效果相乘。">?<span class="param-tip" role="tooltip">用降低有效接触来简化表示隔离的影响，并与降低接触的效果相乘。</span></span></span> <strong id="isoVal">10%</strong><input type="range" id="iso" min="0" max="70" value="10"></label>
+      <label><span class="control-label">降低接触 <span class="param-help" tabindex="0" role="img" aria-label="降低接触说明：相对于基线减少人与人之间的有效接触。例如 30% 表示传播强度乘以 70%；数值越大，模拟中的传播越慢。">?<span class="param-tip" role="tooltip">相对于基线减少人与人之间的有效接触。例如 30% 表示传播强度乘以 70%；数值越大，模拟中的传播越慢。</span></span></span> <strong id="contactVal">30%</strong><span class="metal-range-shell"><input class="metal-range" type="range" id="contact" min="0" max="80" value="30"></span></label>
+      <label><span class="control-label">每日接种 <span class="param-help" tabindex="0" role="img" aria-label="每日接种说明：假设每天有指定人数从易感状态转为受保护状态，并立即生效；只作用于尚未受保护的易感人群。">?<span class="param-tip" role="tooltip">假设每天有指定人数从易感状态转为受保护状态，并立即生效；只作用于尚未受保护的易感人群。</span></span></span> <strong id="vaccVal">0 人</strong><span class="metal-range-shell"><input class="metal-range" type="range" id="vacc" min="0" max="100000" step="5000" value="0"></span></label>
+      <label><span class="control-label">隔离影响 <span class="param-help" tabindex="0" role="img" aria-label="隔离影响说明：用降低有效接触来简化表示隔离的影响，并与降低接触的效果相乘。">?<span class="param-tip" role="tooltip">用降低有效接触来简化表示隔离的影响，并与降低接触的效果相乘。</span></span></span> <strong id="isoVal">10%</strong><span class="metal-range-shell"><input class="metal-range" type="range" id="iso" min="0" max="70" value="10"></span></label>
       <div class="controls-head controls-sub"><h2>模型假设</h2></div>
-      <label><span class="control-label">病例报告比例 <span class="param-help" tabindex="0" role="img" aria-label="病例报告比例说明：假设实际感染者中被记录为报告病例的比例。">?<span class="param-tip" role="tooltip">假设实际感染者中被记录为报告病例的比例。</span></span></span> <strong id="reportVal">30%</strong><input type="range" id="report" min="10" max="60" step="10" value="30"></label>
-      <button class="btn btn-save" id="save">保存当前方案</button>
-      <p class="tiny">最多保存 3 套，记录在当前浏览器。</p>
+      <label><span class="control-label">病例报告比例 <span class="param-help" tabindex="0" role="img" aria-label="病例报告比例说明：假设实际感染者中被记录为报告病例的比例。">?<span class="param-tip" role="tooltip">假设实际感染者中被记录为报告病例的比例。</span></span></span> <strong id="reportVal">30%</strong><span class="metal-range-shell"><input class="metal-range" type="range" id="report" min="10" max="60" step="10" value="30"></span></label>
+      <button class="btn btn-save" id="save">保存当前方案<svg class="save-check" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10l4 4 8-8" pathLength="1"/></svg></button>
+      <p class="tiny" id="savedCount" role="status">已保存 0/3 · 仅在此浏览器</p>
       <div id="saved" class="saved"></div>
     </aside>
     <div class="lab-main">
-      <div class="chart-head"><div><h2>每日预计报告病例</h2><p>4 月 28 日起的 60 天模型情景，灰色虚线为不额外施加措施的基线。</p></div><a class="text-link lab-result-link" href="#compare">查看方案评估 →</a></div>
+      <div class="chart-head"><div><h2>每日预计报告病例</h2><p>4 月 28 日起的 60 天模型情景，灰色虚线为不额外施加措施的基线。</p></div><a class="result-link" href="#compare"><span class="result-link-circle" aria-hidden="true"><span class="result-link-arrow"></span></span><span class="result-link-label">查看方案评估</span></a></div>
       <div id="scenarioChart" class="chart chart-lab" role="img" aria-label="基线与策略的每日预计报告病例曲线"></div>
       <div class="readouts">
-        <div class="readout"><small>基线累计报告病例</small><strong id="baseTotal">—</strong><span>模拟区间内</span></div>
-        <div class="readout"><small>当前方案累计报告病例</small><strong id="policyTotal">—</strong><span>模拟区间内</span></div>
-        <div class="readout readout-key"><small>相对基线变化</small><strong id="difference">—</strong><span>仅在模型假设下成立</span></div>
+        <div class="readout"><small>基线累计报告病例</small><strong id="baseTotal">—</strong></div>
+        <div class="readout"><small>当前方案累计报告病例</small><strong id="policyTotal">—</strong></div>
+        <div class="readout readout-key"><small>相对基线变化</small><strong id="difference">—</strong></div>
       </div>
     </div>
   </div>
@@ -121,7 +124,7 @@
 <section id="assessment" class="view app" hidden>
   <header class="page-head">
     <div><h1>方案评估</h1><p>对比已保存的方案，检验它们在不同报告比例假设下是否达标。</p></div>
-    <a class="btn btn-ghost btn-sm" href="#lab">返回调整措施</a>
+    <a class="result-link result-link-back" href="#lab"><span class="result-link-circle" aria-hidden="true"><span class="result-link-arrow"></span></span><span class="result-link-label">返回调整措施</span></a>
   </header>
   <div>
     <div class="tabs" role="tablist" aria-label="实验结果">
@@ -129,10 +132,13 @@
       <button type="button" role="tab" id="tab-lab-stress" aria-controls="lab-stress" aria-selected="false">压力测试</button>
     </div>
     <div role="tabpanel" id="lab-compare" aria-labelledby="tab-lab-compare">
-      <div class="panel">
+      <div class="panel comparison-frame">
         <div class="panel-head">
           <div><h2>方案计算结果</h2><p>2020 年 4 月 28 日至 6 月 26 日 · 同一起点和模拟区间</p></div>
-          <span class="unit">报告比例 <b id="compareReport">30%</b></span>
+          <div class="compare-head-actions">
+            <span class="unit">报告比例 <b id="compareReport">30%</b></span>
+            <a id="openPlanComparisonChart" class="result-link" href="#compare-chart"><span class="result-link-circle" aria-hidden="true"><span class="result-link-arrow"></span></span><span class="result-link-label">查看对比曲线</span></a>
+          </div>
         </div>
         <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col">情景与措施</th><th scope="col">累计报告病例</th><th scope="col">相对基线</th><th scope="col">每日报告峰值</th><th scope="col">峰值日期</th><th scope="col">累计感染人数</th></tr></thead><tbody id="compareRows"></tbody></table></div>
       </div>
@@ -144,10 +150,10 @@
           <label class="field" for="stressPlanA"><span>对比方案 A</span><select id="stressPlanA"></select></label>
           <label class="field" for="stressPlanB"><span>对比方案 B</span><select id="stressPlanB"></select></label>
           <label class="field" for="stressTarget"><span>累计感染降幅目标（%）</span><input id="stressTarget" type="number" min="0" max="100" step="0.1" value="60" required></label>
-          <button class="btn btn-primary stress-run" id="stressRun" type="submit">开始测试</button>
+          <button class="btn btn-primary stress-run" id="stressRun" type="submit"><img class="stress-spinner" src="assets/stress-keyboard.svg" alt="" hidden><span>开始测试</span></button>
         </form>
         <p class="stress-status" id="stressStatus" role="status"></p>
-        <p><button class="btn btn-ghost btn-sm" id="stressExample" type="button">运行示例实验</button></p>
+        <p><button class="btn btn-ghost btn-sm" id="stressExample" type="button"><img class="stress-spinner" src="assets/stress-keyboard.svg" alt="" hidden><span>运行示例实验</span></button></p>
         <div id="stressOutput" hidden>
           <div class="stress-output-head">
             <p>点击任意格子，下方显示该情景的模拟曲线和拟合误差。</p>
@@ -157,20 +163,27 @@
             <thead><tr><th scope="col">报告比例</th><th scope="col" id="stressHeaderA"></th><th scope="col" id="stressHeaderB"></th></tr></thead>
             <tbody id="stressRows"></tbody>
           </table>
-          <div class="stress-detail" id="stressDetail">
-            <div class="stress-detail-copy">
+          <section class="stress-detail" id="stressDetail" aria-labelledby="stressDetailTitle">
+            <header class="stress-detail-head">
               <h3 id="stressDetailTitle"></h3>
-              <p id="stressDetailGap"></p>
-              <p><a class="text-link" id="stressFitLink" href="#me-explore">查看此假设的拟合 →</a></p>
+              <span class="stress-detail-status" id="stressDetailStatus" role="status"></span>
+            </header>
+            <div class="stress-detail-copy">
+              <div class="stress-detail-result">
+                <span>累计感染模拟降幅</span>
+                <strong id="stressDetailReduction"></strong>
+                <span id="stressDetailGap"></span>
+              </div>
               <dl class="stress-readouts" aria-live="polite">
                 <div><dt>拟合期 MAE</dt><dd id="stressFitMae"></dd></div>
                 <div><dt>基线累计模拟感染</dt><dd id="stressBaseline"></dd></div>
                 <div><dt>方案累计模拟感染</dt><dd id="stressInfections"></dd></div>
               </dl>
+              <a class="result-link" id="stressFitLink" href="#me-explore"><span class="result-link-circle" aria-hidden="true"><span class="result-link-arrow"></span></span><span class="result-link-label">查看此假设的拟合</span></a>
             </div>
             <div class="chart stress-chart" id="stressChart" role="img" aria-label="所选情景下的基线与方案每日模拟新增感染曲线"></div>
-          </div>
-          <p class="stress-note">每个报告比例都单独拟合基线。达标数表示这六种假设中的计数。</p>
+          </section>
+          <p class="stress-note">每个报告比例都单独拟合基线。<span class="desktop-trim-note">达标数表示这六种假设中的计数。</span></p>
         </div>
       </div>
     </div>
@@ -178,19 +191,94 @@
   <nav class="pager" aria-label="页面切换"><a href="#lab"><small>上一步</small>策略实验</a><a href="#modelcompare" class="next"><small>下一步</small>模型对照</a></nav>
 </section>
 
+<section id="compare-chart" class="view app" hidden>
+  <header class="page-head">
+    <div><h1 tabindex="-1" id="planComparisonTitle">方案对比曲线</h1><p>2020 年 4 月 28 日至 6 月 26 日 · 同一起点和模拟区间</p></div>
+    <a id="returnToPlanComparison" class="result-link result-link-back" href="#compare"><span class="result-link-circle" aria-hidden="true"><span class="result-link-arrow"></span></span><span class="result-link-label">返回方案对比</span></a>
+  </header>
+  <div class="panel">
+    <div class="panel-head">
+      <div><h2>每日模拟报告病例</h2></div>
+      <span class="unit">报告比例 <b id="compareChartReport">30%</b></span>
+    </div>
+    <div class="chart plan-comparison-chart" id="planComparisonChart" role="img" aria-label="基线、当前方案和已保存方案的每日模拟报告病例曲线，单位为例／日"></div>
+  </div>
+</section>
+
 <section id="modelcompare" class="view app" hidden>
   <header class="page-head">
-    <div><h1>模型对照</h1><p>不同方法，同一道题：使用过去 21 天病例，估计接下来 7 天的平均每日病例。</p></div>
-    <label class="field" for="modelPeriod"><span>比较时段</span><select id="modelPeriod"><option value="early">2021 年 2—4 月</option><option value="summer">2021 年 7—8 月</option><option value="autumn">2021 年 10—11 月</option></select></label>
+    <div><h1>模型对照</h1><p>比较三种方法对同一目标周的日均报告病例估计。</p></div>
+    <div class="ambient-heading-controls">
+      <span class="comparison-typewriter" aria-hidden="true"><i></i><b></b></span>
+      <label class="field" for="modelPeriod"><span>比较时段</span><select id="modelPeriod"><option value="early">2021 年 2—4 月</option><option value="summer">2021 年 7—8 月</option><option value="autumn">2021 年 10—11 月</option></select></label>
+    </div>
   </header>
   <div class="tabs" role="tablist" aria-label="模型对照内容">
-    <button role="tab" id="tab-mc-live" aria-controls="mc-live" aria-selected="true">现场计算</button>
+    <button role="tab" id="tab-mc-live" aria-controls="mc-live" aria-selected="true">单周对照</button>
     <button role="tab" id="tab-mc-weekly" aria-controls="mc-weekly" aria-selected="false">逐周对照</button>
-    <button role="tab" id="tab-mc-method" aria-controls="mc-method" aria-selected="false">方法拆解</button>
+    <button type="button" role="tab" id="tab-mc-method" aria-controls="mc-method" aria-selected="false">计算过程</button>
   </div>
-  <p class="callout">三种方法的目标周相同，但神经网络使用更长历史训练，SEIR 每周只拟合前 21 天。</p>
 
   <div class="tab-panel" role="tabpanel" id="mc-live" aria-labelledby="tab-mc-live">
+    <section class="panel week-comparison" id="weekComparison" aria-labelledby="weekComparisonTitle">
+      <div class="panel-head">
+        <div><h2 id="weekComparisonTitle">这一周，哪种方法更接近实际？</h2></div>
+        <label class="field" for="liveWeek"><span>目标周</span><select id="liveWeek"></select></label>
+      </div>
+      <div class="week-comparison-results" aria-live="polite">
+        <div class="week-actual">
+          <span class="week-actual-label">实际日均报告病例</span>
+          <p><strong id="weekObserved">—</strong> <span>例/日</span></p>
+        </div>
+        <ol class="week-method-cards" id="weekRankings" role="list" aria-label="三种方法按绝对误差从小到大排列"></ol>
+      </div>
+      <p class="week-comparison-note">数值以例/日计，误差用原始数值计算，显示值四舍五入。</p>
+    </section>
+  </div>
+
+  <div class="tab-panel" role="tabpanel" id="mc-method" aria-labelledby="tab-mc-method" hidden>
+      <div class="panel method-demo">
+        <div class="panel-head method-head">
+          <h2>这一周怎么算？</h2>
+          <label class="field" for="methodWeek"><span>目标周</span><select id="methodWeek"></select></label>
+        </div>
+        <div class="method-picker" role="group" aria-label="选择计算方法">
+          <button type="button" data-model-method="baseline" aria-pressed="true">最近 7 天均值</button>
+          <button type="button" data-model-method="mlp" aria-pressed="false">神经网络</button>
+          <button type="button" data-model-method="seir" aria-pressed="false">SEIR</button>
+        </div>
+        <div class="method-flow">
+          <div class="method-step method-history">
+            <header class="method-step-head"><h3>历史输入</h3><span class="method-day-count" id="methodDays">7 天</span></header>
+            <p class="method-date" id="methodInputRange"></p>
+            <div id="methodTimeline" role="img">
+              <div class="method-bars" id="methodInputDays"></div>
+            </div>
+            <span class="method-input-key">用于计算的日期</span>
+          </div>
+          <div class="method-step method-operation">
+            <header class="method-step-head"><h3>计算方法</h3></header>
+            <h4 id="methodAction"></h4>
+            <p id="methodExplanation"></p>
+          </div>
+          <div class="method-step method-target">
+            <header class="method-step-head"><h3>目标周</h3><span class="method-day-count">7 天</span></header>
+            <p class="method-date" id="methodTargetRange"></p>
+            <div class="method-target-days" id="methodTargetDays" aria-hidden="true"></div>
+            <div class="method-estimate" aria-live="polite"><small>该周日均估计</small><strong id="methodEstimate">—</strong><span>例/日</span></div>
+          </div>
+        </div>
+        <p class="method-compare-note">三种方法使用同一目标周。神经网络事先用更长的历史数据训练，SEIR 针对每个目标周拟合此前 21 天。</p>
+      </div>
+      <details class="panel fold method-references">
+        <summary>查看方法细节与数据来源</summary>
+        <div class="cols-3">
+          <div><h3>简单基线</h3><p>用预测起点前 7 天的日均报告病例作为目标周的估计。计算简单，可检验复杂模型是否比直接延续近期水平更好。</p></div>
+          <div><h3>神经网络</h3><p>全连接网络 21—16—8—1，使用 ReLU 和 Adam；网页用已导出的模型参数现场计算，不进行训练。历史训练目标截至 2020 年 10 月，2020 年 11 月用于早停。对输入和目标取 log1p，标准化仅由训练数据得到。单次训练、随机种子 42。</p></div>
+          <div><h3>当前 SEIR</h3><p>每个起点重新拟合前 21 天；报告比例假设 30%，初始 E=2I、R=V=0。2021 年部分窗口的初始传染人数碰到搜索上限，既有免疫也未充分建模，因此结果不代表所有 SEIR 方法的表现。</p></div>
+        </div>
+        <p class="note-wide">原始数据为英国 UKHSA 按采样日期统计的事后修订快照，并非各预测起点实时可用的数据版本。<a class="result-link result-link-external" href="https://ukhsa-dashboard.data.gov.uk/metrics-documentation/covid-19-cases-cases-by-day" target="_blank" rel="noreferrer"><span class="result-link-circle" aria-hidden="true"><span class="result-link-arrow"></span></span><span class="result-link-label">查看数据来源</span></a></p>
+      </details>
     <div class="live">
       <div class="panel live-input">
         <div class="panel-head"><div><h2>模型输入：目标周之前的 21 天</h2><p id="liveInputRange">—</p></div><span class="unit">每日报告病例</span></div>
@@ -203,8 +291,7 @@
           <span class="training-tip" id="trainingTip" role="tooltip"><strong>本项目的训练方法</strong><span>把英格兰历史病例按天滑动切成 28 天一组。用前 21 天的每日病例作输入，后 7 天的实际日均病例作训练答案。</span><span>用 2020 年 4–10 月的数据训练网络，用 11 月的验证数据挑选误差最低的版本，再把权重导出给网页。</span></span>
         </div>
         <p>这是一个事先用历史病例训练好的模型。点击计算时，浏览器用左图的 21 天数据估计目标周的日均病例。</p>
-        <label class="field field-block" for="liveWeek"><span>目标周</span><select id="liveWeek"></select></label>
-        <div class="live-action"><button class="btn btn-primary" id="runInference"><span class="inference-button-text">计算这一周</span></button><span id="liveStatus" role="status">选择目标周后点击计算。</span></div>
+        <div class="live-action"><button class="btn btn-primary" id="runInference"><span class="inference-button-text">计算这一周</span></button><span id="liveStatus" role="status" data-idle="true">选择目标周后点击计算。</span></div>
         <div class="live-result" id="liveResult" hidden>
           <div class="hl"><small>神经网络现场计算</small><strong id="livePrediction">—</strong><span>例 / 日</span></div>
           <div><small>目标周实际平均</small><strong id="liveObserved">—</strong><span>例 / 日</span></div>
@@ -234,51 +321,13 @@
     <details class="panel fold"><summary>逐周结果明细</summary><p class="fold-note">MAE 是各周绝对误差的平均值；RMSE 对较大误差赋予更大权重。单位均为例 / 日。</p><div class="table-scroll"><table class="data-table"><thead><tr><th>目标周</th><th>实际日均病例</th><th>最近 7 天均值</th><th>神经网络</th><th>当前 SEIR</th></tr></thead><tbody id="modelRows"></tbody></table></div></details>
   </div>
 
-  <div class="tab-panel" role="tabpanel" id="mc-method" aria-labelledby="tab-mc-method" hidden>
-    <div class="panel method-demo">
-      <div class="panel-head">
-        <div><h2>这一周怎么算？</h2><p>切换方法，看它用哪些天的病例、怎样得到目标周的估计。</p></div>
-        <label class="field" for="methodWeek"><span>目标周</span><select id="methodWeek"></select></label>
-      </div>
-      <div class="method-picker" role="group" aria-label="选择计算方法">
-        <button type="button" data-model-method="baseline" aria-pressed="true">最近 7 天均值</button>
-        <button type="button" data-model-method="mlp" aria-pressed="false">神经网络</button>
-        <button type="button" data-model-method="seir" aria-pressed="false">SEIR</button>
-      </div>
-      <div class="method-timeline" id="methodTimeline" role="img">
-        <div class="method-history">
-          <span class="method-timeline-label">用于计算 <b id="methodDays">7 天</b></span>
-          <div class="method-bars" id="methodInputDays"></div>
-          <span class="method-date" id="methodInputRange"></span>
-        </div>
-        <div class="method-target">
-          <span class="method-timeline-label">目标周 <b>7 天</b></span>
-          <div class="method-bars" id="methodTargetDays"></div>
-          <span class="method-date" id="methodTargetRange"></span>
-        </div>
-      </div>
-      <div class="method-explanation" aria-live="polite">
-        <div><h3 id="methodAction"></h3><p id="methodExplanation"></p></div>
-        <div class="method-estimate"><small>该周日均估计</small><strong id="methodEstimate">—</strong><span>例/日</span></div>
-      </div>
-    </div>
-    <details class="panel fold method-references">
-      <summary>查看方法细节与数据来源</summary>
-    <div class="cols-3">
-      <div><h3>简单基线</h3><p>用预测起点前 7 天的日均报告病例作为目标周的估计。计算简单，可检验复杂模型是否比直接延续近期水平更好。</p></div>
-      <div><h3>神经网络</h3><p>全连接网络 21—16—8—1，使用 ReLU 和 Adam；网页用已导出的模型参数现场计算，不进行训练。历史训练目标截至 2020 年 10 月，2020 年 11 月用于早停。对输入和目标取 log1p，标准化仅由训练数据得到。单次训练、随机种子 42。</p></div>
-      <div><h3>当前 SEIR</h3><p>每个起点重新拟合前 21 天；报告比例假设 30%，初始 E=2I、R=V=0。2021 年部分窗口的初始传染人数碰到搜索上限，既有免疫也未充分建模，因此结果不代表所有 SEIR 方法的表现。</p></div>
-    </div>
-    <p class="note-wide">原始数据为英国 UKHSA 按采样日期统计的事后修订快照，并非各预测起点实时可用的数据版本。<a class="external-link" href="https://ukhsa-dashboard.data.gov.uk/metrics-documentation/covid-19-cases-cases-by-day" target="_blank" rel="noreferrer">查看数据来源 <span aria-hidden="true">↗</span></a></p>
-    </details>
-  </div>
   <nav class="pager" aria-label="页面切换"><a href="#assessment"><small>上一步</small>方案评估</a><a href="#me-explore" class="next"><small>下一步</small>SEIR 参数探索</a></nav>
 </section>
 
 <section id="method" class="view app" hidden>
   <header class="page-head">
     <div><h1>SEIR 基线检验</h1><p>模型也需要被检验：拟合并不等于预测。对照真实数据，看看模型解释得如何。</p></div>
-    <a id="returnToExplorer" class="btn btn-ghost btn-sm" href="#me-explore">← 返回 SEIR 参数探索</a>
+    <a id="returnToExplorer" class="result-link result-link-back" href="#me-explore"><span class="result-link-circle" aria-hidden="true"><span class="result-link-arrow"></span></span><span class="result-link-label">返回 SEIR 参数探索</span></a>
   </header>
   <div class="grid-main-side">
     <div class="panel">
@@ -311,13 +360,17 @@
 <section id="me-explore" class="view app" hidden>
   <header class="page-head">
     <div><h1>SEIR 参数探索</h1><p>查看 SEIR 基线如何选出传播率与初始传染人数。</p></div>
-    <a class="btn btn-ghost btn-sm" href="#method">查看 SEIR 基线检验 →</a>
+    <a class="result-link" href="#method"><span class="result-link-circle" aria-hidden="true"><span class="result-link-arrow"></span></span><span class="result-link-label">查看 SEIR 基线检验</span></a>
   </header>
   <p id="fitTraceNote" class="callout" hidden></p>
   <div class="grid-main-side fit-explorer">
     <div class="panel">
-      <div class="panel-head"><div><h2>拟合误差热力图</h2><p id="fitGridHint">点选一格查看拟合曲线，也可用方向键切换参数。颜色按误差平方和的对数缩放。</p></div></div>
-      <div id="fitGridChart" class="chart chart-tall" tabindex="0" aria-label="传播率和初始传染人数的拟合误差热力图" aria-describedby="fitGridHint"></div>
+      <div class="panel-head">
+        <div><h2>拟合误差热力图</h2><p id="fitGridHint">点选一格查看拟合曲线。<span class="desktop-trim-note" aria-hidden="true">颜色按误差平方和的对数缩放。</span></p></div>
+        <span class="fit-scan-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      </div>
+      <div id="fitGridChart" class="chart chart-tall" tabindex="0" aria-label="传播率和初始传染人数的拟合误差热力图" aria-describedby="fitGridHint fitScaleNote"></div>
+      <p class="fit-scale-caption" id="fitScaleNote">误差平方和 · 对数刻度</p>
     </div>
     <aside class="panel panel-quiet fit-selection">
       <div class="panel-head"><div><h2>拟合曲线对照</h2><p>4 月 7 日至 27 日的逐日报告病例。点选只更新此处的预览。</p></div></div>
@@ -334,9 +387,9 @@
   <details class="panel fold">
     <summary>数据来源与模型假设</summary>
     <div class="cols-3">
-      <div><h3>数据来源</h3><p>英国卫生安全局 UKHSA 发布的英格兰历史病例快照，按采样日期统计。</p><p><a class="external-link" href="https://ukhsa-dashboard.data.gov.uk/metrics-documentation/covid-19-cases-cases-by-day" target="_blank" rel="noreferrer">查看官方指标说明 <span aria-hidden="true">↗</span></a></p></div>
-      <div><h3>参数依据</h3><p>人口采用约 5,600 万。无传染潜伏期和传染期来自不同建模研究的假设。报告病例以进入传染状态的人数近似估计，未单独建模检测延迟。</p><p class="links"><a class="external-link" href="https://www.nicd.ac.za/wp-content/uploads/2020/05/SACovidModellingReport_NationalLongTermProjections_Final.pdf" target="_blank" rel="noreferrer">无传染潜伏期参考 <span aria-hidden="true">↗</span></a><a class="external-link" href="https://wwwnc.cdc.gov/eid/article/26/8/20-1093_article/" target="_blank" rel="noreferrer">传染期参考 <span aria-hidden="true">↗</span></a><a class="external-link" href="https://www.gov.uk/government/publications/census-2021-first-results-england-and-wales/population-and-household-estimates-england-and-wales-census-2021" target="_blank" rel="noreferrer">人口参照 <span aria-hidden="true">↗</span></a></p></div>
-      <div><h3>拟合与检验</h3><p>模型在有限网格内搜索 β 和初始传染人数，使拟合期逐日误差平方和最小。原检验图采用 7 日后向平均，分界线后的前 6 个点包含拟合期数据，误差指标按逐日数据计算。</p><p><a href="#sensitivity">在压力测试中比较报告比例</a></p></div>
+      <div><h3>数据来源</h3><p>英国卫生安全局 UKHSA 发布的英格兰历史病例快照，按采样日期统计。</p><p><a class="result-link result-link-external" href="https://ukhsa-dashboard.data.gov.uk/metrics-documentation/covid-19-cases-cases-by-day" target="_blank" rel="noreferrer"><span class="result-link-circle" aria-hidden="true"><span class="result-link-arrow"></span></span><span class="result-link-label">查看官方指标说明</span></a></p></div>
+      <div><h3>参数依据</h3><p>人口采用约 5,600 万。无传染潜伏期和传染期来自不同建模研究的假设。报告病例以进入传染状态的人数近似估计，未单独建模检测延迟。</p><p class="links"><a class="result-link result-link-external" href="https://www.nicd.ac.za/wp-content/uploads/2020/05/SACovidModellingReport_NationalLongTermProjections_Final.pdf" target="_blank" rel="noreferrer"><span class="result-link-circle" aria-hidden="true"><span class="result-link-arrow"></span></span><span class="result-link-label">无传染潜伏期参考</span></a><a class="result-link result-link-external" href="https://wwwnc.cdc.gov/eid/article/26/8/20-1093_article/" target="_blank" rel="noreferrer"><span class="result-link-circle" aria-hidden="true"><span class="result-link-arrow"></span></span><span class="result-link-label">传染期参考</span></a><a class="result-link result-link-external" href="https://www.gov.uk/government/publications/census-2021-first-results-england-and-wales/population-and-household-estimates-england-and-wales-census-2021" target="_blank" rel="noreferrer"><span class="result-link-circle" aria-hidden="true"><span class="result-link-arrow"></span></span><span class="result-link-label">人口参照</span></a></p></div>
+      <div><h3>拟合与检验</h3><p>模型在有限网格内搜索 β 和初始传染人数，使拟合期逐日误差平方和最小。原检验图采用 7 日后向平均，分界线后的前 6 个点包含拟合期数据，误差指标按逐日数据计算。</p><p><a class="result-link" href="#sensitivity"><span class="result-link-circle" aria-hidden="true"><span class="result-link-arrow"></span></span><span class="result-link-label">在压力测试中比较报告比例</span></a></p></div>
     </div>
   </details>
   <p class="footnote">本网站用于课程学习与模型探索，不用于医疗或公共卫生决策。</p>
@@ -344,21 +397,41 @@
 </section>
 
 <section id="findings" class="view app" hidden>
-  <header class="page-head">
+  <header class="page-head findings-page-head">
     <div><h1>研究结论</h1><p>用英格兰 28 个历史目标周，比较三种方法估计下一周日均报告病例的误差。</p></div>
+    <div class="findings-orbit" aria-hidden="true">
+      <span class="findings-orbit-ring"><i></i></span>
+      <span class="findings-orbit-ring"><i></i></span>
+      <span class="findings-orbit-ring"><i></i></span>
+    </div>
   </header>
   <div class="findings-lead">
     <h2>神经网络在部分时段领先，简单基线总体误差最低</h2>
-    <p>2021 年 2–4 月，自训神经网络的误差明显降低。<br>把三个时段合在一起，最近 7 天均值的平均绝对误差最低。</p>
-    <div class="findings-highlight">
-      <strong id="findingsReduction">—</strong>
-      <span>2–4 月自训神经网络的 MAE 降幅<br>相对最近 7 天均值</span>
+    <div class="findings-summary">
+      <div class="findings-highlight">
+        <strong id="findingsReduction">—</strong>
+        <span class="findings-metric-values" id="findingsMetricValues"></span>
+      </div>
+      <p>2021 年 2–4 月，自训神经网络的误差明显降低。<br>把三个时段合在一起，最近 7 天均值的平均绝对误差最低。</p>
+      <figure class="findings-trend">
+        <figcaption id="findingsTrendTitle">2–4 月逐周绝对误差 <span>例/日</span></figcaption>
+        <div id="findingsTrend" class="findings-trend-chart" role="img" aria-labelledby="findingsTrendTitle" aria-describedby="findingsTrendKey"></div>
+        <div class="findings-trend-key" id="findingsTrendKey">
+          <span class="baseline-key">最近 7 天均值</span>
+          <span class="neural-key">自训神经网络</span>
+        </div>
+      </figure>
     </div>
   </div>
   <section class="panel findings-figure" aria-labelledby="findingsChartTitle">
     <div class="panel-head">
       <div><h2 id="findingsChartTitle">哪种方法的误差更小？</h2><p>平均绝对误差（例／日），条越短越好。各组共用刻度，汇总按 28 周计算。</p></div>
-      <a class="text-link" href="#modelcompare-weekly">查看逐周结果 →</a>
+      <!-- From Uiverse.io by cssbuttons-io - https://uiverse.io/cssbuttons-io/massive-mayfly-74
+           MIT License, Copyright (c) cssbuttons-io (cssbuttons.io) -->
+      <a class="result-link" href="#modelcompare-weekly">
+        <span class="result-link-circle" aria-hidden="true"><span class="result-link-arrow"></span></span>
+        <span class="result-link-label">查看逐周结果</span>
+      </a>
     </div>
     <div id="findingsComparison" class="findings-comparison"></div>
   </section>
@@ -367,14 +440,14 @@
       <div class="panel-head"><div><h2>SEIR 贴合历史后，往后推算准吗？</h2><p>2020 年英格兰病例，病例报告比例设为 30%。</p></div></div>
       <div id="findingsFit"></div>
       <p class="findings-note">模型沿用拟合期参数后，未能跟上实际病例下降的趋势。</p>
-      <a class="text-link" href="#method">查看拟合与检验曲线 →</a>
+      <a class="result-link" href="#method"><span class="result-link-circle" aria-hidden="true"><span class="result-link-arrow"></span></span><span class="result-link-label">查看拟合与检验曲线</span></a>
     </div>
     <section class="panel findings-project" aria-labelledby="findingsProjectTitle">
       <h2 id="findingsProjectTitle">项目亮点</h2>
       <ul>
-        <li><a class="text-link" href="#modelcompare">训练模型，也保留简单基线 →</a><p>用历史病例训练神经网络。把三种方法放在同一批目标周上比较，可查看输入、逐周估计与实际值。</p></li>
-        <li><a class="text-link" href="#sensitivity">把模型假设变成可检查的实验 →</a><p>在六档报告比例下测试方案是否达标，再从结果格追到该假设的 SEIR 拟合曲线与参数。</p></li>
-        <li><a class="text-link" href="#air">让公开实测数据可回放 →</a><p>同步教室测点与时间轴，比较同一分钟的 CO₂ 读数。办公室可切换净化器实测摆位，核对颗粒物洁净空气量。</p></li>
+        <li><a class="result-link" href="#modelcompare"><span class="result-link-circle" aria-hidden="true"><span class="result-link-arrow"></span></span><span class="result-link-label">训练模型，也保留简单基线</span></a><p>用历史病例训练神经网络。把三种方法放在同一批目标周上比较，可查看输入、逐周估计与实际值。</p></li>
+        <li><a class="result-link" href="#sensitivity"><span class="result-link-circle" aria-hidden="true"><span class="result-link-arrow"></span></span><span class="result-link-label">把模型假设变成可检查的实验</span></a><p>在六档报告比例下测试方案是否达标，再从结果格追到该假设的 SEIR 拟合曲线与参数。</p></li>
+        <li><a class="result-link" href="#air"><span class="result-link-circle" aria-hidden="true"><span class="result-link-arrow"></span></span><span class="result-link-label">让公开实测数据可回放</span></a><p>同步教室测点与时间轴，比较同一分钟的 CO₂ 读数。办公室可切换净化器实测摆位，核对颗粒物洁净空气量。</p></li>
       </ul>
     </section>
   </section>
@@ -383,12 +456,18 @@
 
 <section id="air" class="view app" hidden>
   <header class="page-head air-page-head">
-    <h1>室内空气防护</h1>
+    <div class="air-heading-with-wave">
+      <h1>室内空气防护</h1>
+      <span class="airflow-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    </div>
     <button type="button" class="btn btn-ghost btn-sm" id="airOpenScenes" aria-haspopup="dialog" aria-controls="airSceneDialog">选择场景</button>
   </header>
   <dialog id="airSceneDialog" aria-labelledby="airSceneTitle">
     <div class="air-chooser-head">
-      <h2 id="airSceneTitle" tabindex="-1">选择室内场景</h2>
+      <div class="air-heading-with-wave">
+        <h2 id="airSceneTitle" tabindex="-1">选择室内场景</h2>
+        <span class="airflow-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      </div>
       <form method="dialog"><button type="submit" class="air-close-scene" aria-label="关闭场景选择">×</button></form>
     </div>
     <div class="air-scene-options">
@@ -413,7 +492,7 @@
   <div class="air-scene-heading">
     <h2 class="air-current-scene" id="airCurrentScene" tabindex="-1" hidden></h2>
     <div class="air-paper-link" id="officePaperLink" data-air-paper="air-placement" hidden>
-      <a class="external-link" href="https://doi.org/10.4209/aaqr.2019.01.0029" target="_blank" rel="noreferrer" aria-describedby="officePaperPreview">原论文 <span aria-hidden="true">↗</span></a>
+      <a class="result-link result-link-external" href="https://doi.org/10.4209/aaqr.2019.01.0029" target="_blank" rel="noreferrer" aria-describedby="officePaperPreview"><span class="result-link-circle" aria-hidden="true"><span class="result-link-arrow"></span></span><span class="result-link-label">原论文</span></a>
       <div class="air-paper-preview" id="officePaperPreview" role="tooltip">
         <strong lang="en">Testing of an Indoor Air Cleaner for Particulate Pollutants under Realistic Conditions in an Office Room</strong>
         <span>Küpper 等 · Aerosol and Air Quality Research · 2019</span>
@@ -421,7 +500,7 @@
       </div>
     </div>
     <div class="air-paper-link" id="classroomPaperLink" data-air-paper="air-classroom" hidden>
-      <a class="external-link" href="https://doi.org/10.1155/ina/5517242" target="_blank" rel="noreferrer" aria-describedby="classroomPaperPreview">原论文 <span aria-hidden="true">↗</span></a>
+      <a class="result-link result-link-external" href="https://doi.org/10.1155/ina/5517242" target="_blank" rel="noreferrer" aria-describedby="classroomPaperPreview"><span class="result-link-circle" aria-hidden="true"><span class="result-link-arrow"></span></span><span class="result-link-label">原论文</span></a>
       <div class="air-paper-preview" id="classroomPaperPreview" role="tooltip">
         <strong lang="en">The Reliability of CO₂ Measurements Using Low-Cost Sensors: A Study of Sensor Positioning and Ventilation Strategies in Classrooms</strong>
         <span>Marín 等 · Indoor Air · 2025</span>
@@ -429,7 +508,7 @@
       </div>
     </div>
     <div class="air-paper-link" id="subwayPaperLink" data-air-paper="air-subway" hidden>
-      <a class="external-link" href="https://doi.org/10.1371/journal.pone.0307096" target="_blank" rel="noreferrer" aria-describedby="subwayPaperPreview">原论文 <span aria-hidden="true">↗</span></a>
+      <a class="result-link result-link-external" href="https://doi.org/10.1371/journal.pone.0307096" target="_blank" rel="noreferrer" aria-describedby="subwayPaperPreview"><span class="result-link-circle" aria-hidden="true"><span class="result-link-arrow"></span></span><span class="result-link-label">原论文</span></a>
       <div class="air-paper-preview" id="subwayPaperPreview" role="tooltip">
         <strong lang="en">Exposure to fine particulate matter in the New York City subway system during home-work commute</strong>
         <span>Azad 等 · PLOS ONE · 2024</span>
@@ -440,17 +519,33 @@
   <div id="air-decay" hidden>
   <div class="panel air-setup">
     <div class="air-dimensions">
-      <label for="airArea">面积（m²）<input id="airArea" type="number" min="1" max="500" step="0.1" value="15" required></label>
-      <label for="airHeight">层高（m）<input id="airHeight" type="number" min="1" max="15" step="0.1" value="2.6" required></label>
-      <div class="air-room-volume"><span>卧室体积</span><output for="airArea airHeight" aria-label="卧室体积"><span id="airVolume">39</span> m³</output></div>
+      <div class="air-measurement">
+        <label for="airArea">面积</label>
+        <div class="air-measurement-field">
+          <input id="airArea" type="number" min="1" max="500" step="0.1" value="15" aria-describedby="airAreaUnit" required>
+          <span id="airAreaUnit" class="air-measurement-unit">m²</span>
+        </div>
+      </div>
+      <div class="air-measurement">
+        <label for="airHeight">层高</label>
+        <div class="air-measurement-field">
+          <input id="airHeight" type="number" min="1" max="15" step="0.1" value="2.6" aria-describedby="airHeightUnit" required>
+          <span id="airHeightUnit" class="air-measurement-unit">m</span>
+        </div>
+      </div>
+      <div class="air-room-volume">
+        <span>卧室体积</span>
+        <output for="airArea airHeight" aria-label="卧室体积"><span id="airVolume">39</span><span class="air-measurement-unit">m³</span></output>
+      </div>
     </div>
     <label class="field" for="airDevice"><span>净化器型号或自设值</span>
       <select id="airDevice">
-        <option value="230">小米空气净化器 4 Compact · 230 m³/h</option>
-        <option value="360">小米空气净化器 4 Lite · 360 m³/h</option>
-        <option value="400">小米空气净化器 4 · 400 m³/h</option>
-        <option value="500">小米空气净化器 4 Pro · 500 m³/h</option>
-        <option value="custom">自定义净化器风量</option>
+        <button type="button"><selectedcontent></selectedcontent></button>
+        <option value="230"><span class="air-device-name">小米空气净化器 4 Compact</span><span class="air-device-divider"> · </span><span class="air-device-cadr">230 m³/h</span></option>
+        <option value="360"><span class="air-device-name">小米空气净化器 4 Lite</span><span class="air-device-divider"> · </span><span class="air-device-cadr">360 m³/h</span></option>
+        <option value="400"><span class="air-device-name">小米空气净化器 4</span><span class="air-device-divider"> · </span><span class="air-device-cadr">400 m³/h</span></option>
+        <option value="500"><span class="air-device-name">小米空气净化器 4 Pro</span><span class="air-device-divider"> · </span><span class="air-device-cadr">500 m³/h</span></option>
+        <option value="custom"><span class="air-device-name">自定义净化器风量</span></option>
       </select>
     </label>
     <div class="air-flow air-filter-control">
@@ -462,7 +557,9 @@
         </span>
         <output id="airCadr" for="airFilterFlow">230 m³/h</output>
       </div>
-      <input type="range" id="airFilterFlow" min="0" max="600" step="1" value="230">
+      <div class="metal-range-shell">
+        <input class="metal-range" type="range" id="airFilterFlow" min="0" max="600" step="1" value="230">
+      </div>
       <p class="air-input-note" id="airCustomNote" hidden>自设值 · 用于情景模拟</p>
     </div>
     <div class="air-flow air-window-control">
@@ -474,7 +571,9 @@
         </span>
         <output id="airFlowValue" for="airFlow">80 m³/h</output>
       </div>
-      <input type="range" id="airFlow" min="0" max="600" step="1" value="80">
+      <div class="metal-range-shell">
+        <input class="metal-range" type="range" id="airFlow" min="0" max="600" step="1" value="80">
+      </div>
       <div class="air-controls"><button type="button" class="text-btn" id="airMatch">对齐净化器风量</button></div>
     </div>
   </div>
@@ -482,7 +581,7 @@
     <div class="air-timebar">
       <button type="button" class="btn btn-primary btn-sm" id="airPlay">播放</button>
       <button type="button" class="btn btn-ghost btn-sm" id="airRestart">回到起点</button>
-      <label for="airTime" class="air-time-input">共用时间轴 <input type="range" id="airTime" min="0" max="60" step="1" value="15"></label>
+      <label for="airTime" class="air-time-input">共用时间轴 <span class="air-replay-dots" id="airReplayDots" aria-hidden="true"><i></i><i></i><i></i><span class="air-replay-cube"><b></b><b></b><b></b><b></b><b></b><b></b></span></span> <span class="metal-range-shell"><input class="metal-range" type="range" id="airTime" min="0" max="60" step="1" value="15"></span></label>
       <output id="airTimeValue" for="airTime">15 分钟</output>
     </div>
     <div class="air-scenes">
@@ -515,20 +614,22 @@
     <summary>计算依据</summary>
     <p id="airFormula" class="fold-note"></p>
     <p class="fold-note">假设空气均匀混合、室内没有持续新增颗粒，忽略室外颗粒输入和背景换气。净化器样例使用官网标称颗粒物 CADR，拖动滑块可改用自设值。开窗风量为示例假设。现场风量与局部气流需单独测量。</p>
-    <p class="fold-note"><a class="external-link" href="https://www.cdc.gov/infection-control/hcp/environmental-control/appendix-b-air.html" target="_blank" rel="noreferrer">查看 CDC 空气清除公式 <span aria-hidden="true">↗</span></a></p>
+    <p class="fold-note"><a class="result-link result-link-external" href="https://www.cdc.gov/infection-control/hcp/environmental-control/appendix-b-air.html" target="_blank" rel="noreferrer"><span class="result-link-circle" aria-hidden="true"><span class="result-link-arrow"></span></span><span class="result-link-label">查看 CDC 空气清除公式</span></a></p>
   </details>
   </div>
   <div id="air-placement" hidden>
     <div class="air-placement-grid">
       <div class="panel placement-scene-panel">
-        <div class="panel-head"><div><h2>同一台设备，换个位置试试</h2><p>拖动净化器到编号处，或直接点击编号。圆点是论文中的固定测点。</p></div></div>
+        <div class="panel-head">
+          <div><h2>同一台设备，换个位置试试</h2><p>拖动净化器到编号处，或直接点击编号。圆点是论文中的固定测点。</p></div>
+          <span class="office-vent-cue" aria-hidden="true"><i></i></span>
+        </div>
         <div class="placement-scene" id="placementScene" aria-label="根据论文图 1 重绘的办公室摆位示意">
           <canvas aria-hidden="true"></canvas>
           <div id="placementMarkers"></div>
           <div id="placementSensors"></div>
           <button type="button" class="placement-device" id="placementDevice" aria-label="拖动净化器，或用左右方向键切换摆位"><span aria-hidden="true"></span></button>
         </div>
-        <p class="placement-caption">办公室约 70 m³ · 新滤网 · 飞利浦 AC4076 · 按论文图 1 示意绘制</p>
       </div>
       <div class="panel placement-data">
         <div class="panel-head"><div><h2 id="placementTitle">摆位结果</h2><p>切换测点，对比四个已测摆位。</p></div></div>
@@ -538,7 +639,6 @@
           <div><dt>四测点汇总 · 表 1 复算</dt><dd id="placementMean"></dd></div>
         </dl>
         <div id="placementBars" class="placement-bars"></div>
-        <p class="fold-note">实验使用室外环境带入办公室的颗粒。<br>论文指出摆位 2 与桌下摆位的差异最明确。</p>
       </div>
     </div>
     <section class="panel air-paper-result" aria-labelledby="officePaperTitle">
@@ -591,7 +691,7 @@
         </div>
         <div class="subway-wait">
           <div><label for="subwayWaiting">起点等车时间</label><output id="subwayWaitValue" for="subwayWaiting"></output></div>
-          <input id="subwayWaiting" type="range" min="0" max="15" step="1" value="5">
+          <span class="metal-range-shell"><input class="metal-range" id="subwayWaiting" type="range" min="0" max="15" step="1" value="5"></span>
           <button type="button" class="text-btn" id="subwayReset">恢复论文设定</button>
         </div>
       </div>
@@ -603,7 +703,7 @@
       <div class="classroom-transport">
         <button type="button" class="btn btn-primary btn-sm" id="classroomPlay">播放整段</button>
         <button type="button" class="btn btn-ghost btn-sm" id="classroomDemo">查看 11:14</button>
-        <label for="classroomTime">记录时间 <input id="classroomTime" type="range" min="0" max="75" value="73"></label>
+        <label for="classroomTime">记录时间 <span class="classroom-replay-meter" id="classroomReplayMeter" aria-hidden="true"><i></i><i></i><i></i></span> <span class="metal-range-shell"><input class="metal-range" id="classroomTime" type="range" min="0" max="75" value="73"></span></label>
         <output id="classroomClock" for="classroomTime">11:14</output>
       </div>
     </div>

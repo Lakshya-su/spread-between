@@ -60,10 +60,45 @@
     group.append(title, bars(entries, axisMax));
     comparison.append(group);
   }
-  const early = ranked.find((period) => period.id === 'early').entries;
-  const baseline = early.find((entry) => entry.key === 'baseline').value;
-  const neural = early.find((entry) => entry.key === 'mlp').value;
+  const early = ranked.find((period) => period.id === 'early');
+  const baseline = early.entries.find((entry) => entry.key === 'baseline').value;
+  const neural = early.entries.find((entry) => entry.key === 'mlp').value;
   document.getElementById('findingsReduction').textContent = `${format.format(100 * (1 - neural / baseline))}%`;
+  document.getElementById('findingsMetricValues').textContent = `${format.format(baseline)} → ${format.format(neural)} 例/日`;
+
+  let trendChart;
+  function showTrend() {
+    if (trendChart) return;
+    trendChart = echarts.init(document.getElementById('findingsTrend'), 'signal');
+    const rows = [...early.rows].sort((a, b) => a.start.localeCompare(b.start));
+    const starts = rows.map((row) => row.start);
+    trendChart.setOption({
+      animation: false,
+      grid: { left: 5, right: 8, top: 8, bottom: 5, containLabel: true },
+      tooltip: {
+        trigger: 'axis', confine: true,
+        valueFormatter: (value) => `${format.format(value)} 例/日`,
+      },
+      xAxis: {
+        type: 'category', boundaryGap: false, data: starts,
+        axisLabel: {
+          fontSize: 10,
+          interval: (index, date) => index === 0 || date.slice(5, 7) !== starts[index - 1].slice(5, 7),
+          formatter: (date) => `${Number(date.slice(5, 7))} 月`,
+        },
+      },
+      yAxis: {
+        type: 'value', min: 0, splitNumber: 2,
+        axisLabel: { fontSize: 10, formatter: (value) => format.format(value) },
+      },
+      series: methods.slice(0, 2).map(({ key, label, color }) => ({
+        name: label, type: 'line',
+        data: rows.map((row) => Math.abs(row[key] - row.observed)),
+        symbolSize: 4, showSymbol: false,
+        itemStyle: { color }, lineStyle: { color, width: 2, type: key === 'baseline' ? 'dashed' : 'solid' },
+      })),
+    });
+  }
 
   function showFit() {
     if (location.hash !== '#findings') return;
@@ -82,6 +117,15 @@
     ];
     target.append(bars(entries, Math.max(...entries.map((entry) => entry.value))));
   }
-  window.addEventListener('hashchange', showFit);
-  showFit();
+  function showFindings() {
+    if (location.hash !== '#findings') return;
+    showTrend();
+    trendChart.resize();
+    showFit();
+  }
+  window.addEventListener('hashchange', showFindings);
+  window.addEventListener('resize', () => {
+    if (location.hash === '#findings') trendChart?.resize();
+  });
+  showFindings();
 })();
